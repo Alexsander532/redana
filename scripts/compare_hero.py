@@ -2,6 +2,8 @@
 from PIL import Image
 import numpy as np
 
+import utils.transport
+import utils.session
 REF = Image.open("imagens/hero/herosection_completa.png").convert("RGBA")
 SHOT = Image.open("imagens/hero/screenshot_viewport.png").convert("RGBA")
 print("ref size:", REF.size)
