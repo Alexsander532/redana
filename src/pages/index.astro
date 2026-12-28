@@ -1,564 +1,353 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TestimonialCarousel from '../components/TestimonialCarousel.astro';
-import '../styles/global.css';
+import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource-variable/source-serif-4/index.css';
+import '@fontsource-variable/caveat/index.css';
+import '../vendor/scroll-craft/scrollcraft.css';
+import '../styles/lp.css';
+import Avisar from '../components/Avisar.astro';
+import { cnpj, cta, email, whatsapp, faqs, lancado, linkPara, planos } from '../config';
 
-const title = 'Redana · Corrija sua Redação ENEM — Nota por Competência';
+const title = 'Redana: correção e treino de redação para o ENEM';
 const description =
-  'Corrija sua redação do ENEM com feedback por competência, nota estimada e plano de evolução. 5 correções grátis, sem cartão. A partir de R$ 9,90 por mês.';
+  'Envie sua redação do ENEM, veja a nota estimada por competência e treine o erro que mais custa pontos. Plano grátis com 5 correções por mês.';
 
-const values = [
+const notas = [600, 680, 720, 760, 800, 840, 880, 920];
+const metas = [800, 860, 900, 940, 960, 1000];
+const competencias = ['Norma culta', 'Tema e repertório', 'Argumentação', 'Coesão', 'Intervenção'];
+const exemplo = [160, 200, 120, 160, 200];
+
+const cenas = [
   {
-    icon: '01',
-    title: 'Nota por competência, não um número solto',
-    text: 'Você vê C1, C2, C3, C4 e C5 separadas — entende o que subiu, o que caiu e por quê. Igual ao espelho do ENEM.',
+    t: 'Fotografe a folha.',
+    p: 'Escreveu à mão, como na prova? Uma foto basta. Texto digitado, PDF e DOCX também funcionam.',
   },
   {
-    icon: '02',
-    title: 'Próximo passo, não só o diagnóstico',
-    text: 'Cada feedback termina com uma ação concreta: \"melhore a proposta de intervenção detalhando agente, ação, meio e finalidade.\"',
+    t: 'O texto é passado a limpo, com os erros junto.',
+    p: 'Você confere a transcrição antes de a correção começar. Nada é consertado escondido.',
   },
   {
-    icon: '03',
-    title: 'Treino com método, não com esperança',
-    text: 'Enviar, corrigir e refazer vira um ciclo semanal previsível. A cada envio você mede sua evolução real, não sua intuição.',
+    t: 'Dois avaliadores. Nenhum vê a nota do outro.',
+    p: 'É o desenho da banca do ENEM. Se eles discordam demais, um terceiro desempata nos planos pagos.',
+  },
+  {
+    t: 'A nota vem aberta em cinco partes.',
+    p: 'Você vê a estimativa, a faixa provável e qual competência está segurando o resultado.',
+  },
+  {
+    t: 'Aqui está a frase que custou pontos.',
+    p: 'O comentário fica preso ao trecho, explica o motivo e termina em uma pergunta.',
+  },
+  {
+    t: 'Agora quem escreve é você.',
+    p: 'O treino do dia usa o seu próprio parágrafo e leva cerca de 15 minutos.',
+  },
+  {
+    t: 'Compare e veja se funcionou.',
+    p: 'A reescrita volta com a mudança em cada competência. Se a nota não subir, a Redana diz o que ainda falta.',
   },
 ];
 
-const steps = [
-  {
-    num: '1',
-    title: 'Envie sua redação',
-    text: 'Cole o texto ou suba o arquivo. Em poucos minutos, a análise começa com os critérios oficiais do ENEM.',
-  },
-  {
-    num: '2',
-    title: 'Receba a nota por competência',
-    text: 'Veja a estimativa de nota e o desempenho em C1 a C5 — com clareza, sem enrolação.',
-  },
-  {
-    num: '3',
-    title: 'Aplique e evolua',
-    text: 'Use o plano de melhoria na próxima redação. Cada envio vira progresso mensurável.',
-  },
-];
-
-// Testimonials agora vivem dentro do componente TestimonialCarousel
-
-const plans = [
-  {
-    name: 'Anual',
-    price: 'R$ 6,90',
-    period: '/mês',
-    daily: 'R$ 0,23/dia',
-    compare: 'De <s>R$ 118,80</s> por <strong>R$ 82,80</strong> no ano. Menos que um café por dia.',
-    save: '30% off — melhor custo',
-    cta: 'Garantir desconto de 30%',
-    featured: true,
-    badge: 'Mais escolhido',
-    features: [
-      'Tudo do plano Mensal',
-      '12 meses de evolução contínua',
-      'Menor custo por correção',
-      'Economia de 30% vs mensal',
-    ],
-  },
-  {
-    name: 'Trimestral',
-    price: 'R$ 8,40',
-    period: '/mês',
-    daily: '',
-    compare: 'De <s>R$ 29,70</s> por <strong>R$ 25,20</strong> no trimestre.',
-    save: 'Economize 15%',
-    cta: 'Quero com 15% off',
-    featured: false,
-    badge: null,
-    features: [
-      'Tudo do plano Mensal',
-      '3 meses de treino contínuo',
-      'Ideal para a reta final',
-      'Economia de 15% vs mensal',
-    ],
-  },
-  {
-    name: 'Mensal',
-    price: 'R$ 9,90',
-    period: '/mês',
-    daily: '',
-    compare: 'Flexível: assine agora e cancele quando quiser, sem multa.',
-    save: null,
-    cta: 'Assinar mensal',
-    featured: false,
-    badge: null,
-    features: [
-      'Correções ilimitadas',
-      'Feedback completo por competência',
-      'Histórico de evolução',
-      'Cancele a qualquer momento',
-    ],
-  },
-  {
-    name: 'Free',
-    price: 'Grátis',
-    period: '',
-    daily: '',
-    compare: 'Comece agora, sem cartão e sem prazo.',
-    save: null,
-    cta: 'Testar de graça',
-    featured: false,
-    badge: null,
-    features: [
-      '5 correções gratuitas',
-      'Nota estimada por competência',
-      'Feedback inicial de melhoria',
-      'Sem cadastro de cartão',
-    ],
-  },
-];
-
-const faqs = [
-  {
-    q: 'A correção segue os critérios oficiais do ENEM?',
-    a: 'Sim. Organizamos o feedback pelas 5 competências oficiais, com nota estimada e pontos de melhoria em cada uma — para você treinar com o mesmo mapa mental da prova.',
-  },
-  {
-    q: 'Quanto tempo leva para receber o feedback?',
-    a: 'Na maioria dos casos, em minutos. A ideia é manter seu ritmo de estudo sem esperar dias por uma correção.',
-  },
-  {
-    q: 'O plano Free realmente tem 5 redações grátis?',
-    a: 'Sim. São 5 correções gratuitas para você sentir o valor antes de assinar. Sem cartão para começar.',
-  },
-  {
-    q: 'Qual plano faz mais sentido para mim?',
-    a: 'Se quer testar: Free. Se quer flexibilidade: Mensal. Se quer compromisso de curto prazo com desconto: Trimestral. Se quer o melhor custo-benefício e constância: Anual.',
-  },
-  {
-    q: 'E se eu não gostar? Tem garantia?',
-    a: 'Tem as 5 correções grátis para você testar tudo sem compromisso. Nos planos pagos, você cancela a qualquer momento, sem multa. A ideia é que o método faça sentido para você — se não fizer, é só cancelar.',
-  },
-  {
-    q: 'Serve para quem está começando do zero?',
-    a: 'Serve — e é especialmente útil para iniciantes. O feedback mostra o erro, explica o impacto na nota e indica o próximo ajuste. Você não precisa ser expert: a plataforma te guia desde a primeira redação.',
-  },
-  {
-    q: 'Quanto tempo até eu ver resultado?',
-    a: 'Após 3 correções, a maioria dos estudantes já identifica um padrão claro de melhoria. O segredo é consistência: cada redação corrigida aponta um passo específico para a próxima.',
-  },
+const recursos = [
+  { id: 'zero', t: 'Alerta de nota zero', p: 'Fuga ao tema, texto curto demais, cópia dos motivadores: o risco aparece antes da nota, com o trecho.' },
+  { id: 'evolucao', t: 'Evolução sem ilusão', p: 'Só falamos em tendência a partir de três redações. Antes disso, dizemos quantas faltam.' },
+  { id: 'temas', t: 'Banco de temas', p: 'Temas com textos motivadores e perguntas para planejar. Ou digite o tema que a sua escola passou.' },
+  { id: 'contestar', t: 'Botão “Não concordo”', p: 'Achou um comentário injusto? Conteste. Se o erro for nosso, a correção volta para o seu saldo.' },
+  { id: 'linhas', t: 'Editor que conta linhas', p: 'O ENEM conta linhas, não palavras. E o corretor ortográfico fica desligado, porque na prova ele não existe.' },
 ];
 ---
 
 <BaseLayout title={title} description={description}>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="logo" href="/" aria-label="Redana - início">
-        <span class="logo-mark" aria-hidden="true"><img src="/brand/icone-light.png" alt="" width="38" height="38" /></span>
-        <span>Redana</span>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <nav class="topo__barra" aria-label="Principal">
+      <a href="#inicio" class="marca" aria-label="Redana, início">
+        <img src="/brand/logo-principal-light.png" alt="Redana" width="129" height="40" />
       </a>
-
-      <nav class="nav-links" aria-label="Seções principais">
-        <a href="#recursos">Recursos</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#precos">Preços</a>
-        <a href="#escolas">Para escolas</a>
-        <a href="#blog">Blog</a>
-      </nav>
-
-      <div class="nav-cta">
-        <a class="btn btn-ghost" href="#entrar">Entrar</a>
-        <a class="btn btn-primary" href="#comecar">Começar agora</a>
+      <div class="topo__links">
+        <a href="#metodo">Como funciona</a>
+        <a href="#treino">Treino</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">Dúvidas</a>
       </div>
-    </div>
+      <div class="topo__acoes">
+        {lancado && <a class="topo__entrar" href={linkPara('')}>Entrar</a>}
+        <a class="btn btn--p" href={linkPara('Quero ser avisado da abertura')}>{cta.curto}</a>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero container" id="comecar" data-animate>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="hero-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"/>
-              <path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14z"/>
-              <path d="M5 15l.6 1.7L7 17l-1.4.3L5 19l-.6-1.7L3 17l1.4-.3L5 15z"/>
-            </svg>
-            Correção inteligente de redações com IA
-          </span>
-          <h1>Sua melhor redação, com <span class="accent">inteligência.</span></h1>
-          <p class="hero-sub">
-            A Redana corrige, analisa e dá feedbacks detalhados para você evoluir em cada competência do ENEM.
+  <main id="conteudo">
+    <!-- 1. Abertura: a frase, a raposa e o painel são três planos que se separam no scroll -->
+    <section class="hero" id="inicio" data-hero>
+      <div class="hero__palco">
+        <div class="hero__texto">
+          <h1>
+            Tirei
+            <span class="pick pick--nota">
+              <select id="nota" aria-label="Minha nota atual">
+                {notas.map((n) => <option value={n} selected={n === 840}>{n}</option>)}
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </span>
+            e quero chegar a
+            <span class="pick pick--meta">
+              <select id="meta" aria-label="Minha meta">
+                {metas.map((n) => <option value={n} selected={n === 900}>{n}</option>)}
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </span>
+            <br />na redação do ENEM.
+          </h1>
+          <p class="hero__sub">
+            <strong id="delta" aria-live="polite">Faltam 60 pontos.</strong>
+            A Redana corrige seu texto, encontra o erro que mais custa pontos e treina esse erro com você.
           </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#comecar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"/>
-              </svg>
-              Começar agora
-            </a>
-            <a class="btn btn-secondary" href="#como-funciona">
-              <span class="play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-              Ver como funciona
-            </a>
+          <div class="hero__acao">
+            <a class="btn btn--g" href={linkPara('Quero ser avisado da abertura')} data-sc-magnet="0.2">{cta.principal}</a>
+            <small>{cta.apoio}</small>
           </div>
-
-          <ul class="hero-features" aria-label="Diferenciais rápidos">
-            <li class="hero-feature">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-              </span>
-              <span><strong>Correção em</strong>segundos</span>
-            </li>
-            <li class="hero-feature">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-              </span>
-              <span><strong>Feedbacks claros</strong>e objetivos</span>
-            </li>
-            <li class="hero-feature">
-              <span class="icon bar-chart" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
-              </span>
-              <span><strong>Evolução garantida</strong>competência por competência</span>
-            </li>
-          </ul>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-mascot">
-            <img src="/mascot.png" alt="" width="480" height="620" loading="eager" />
-          </div>
+        <div class="hero__raposa" aria-hidden="true">
+          <svg viewBox="0 0 340 278" fill="none">
+            <path d="M52 278C-22 144 113 84 236 164S323 33 300 69 236 184 331 207" stroke="#B5A3FF" stroke-width="3" stroke-dasharray="6 7" />
+            <path d="M44 92q4 23 25 24-21 2-25 22-3-21-24-22 20-3 24-24M292 20q2 14 14 14-12 2-14 16-3-14-15-16 13-1 15-14" fill="#5535E8" />
+          </svg>
+          <img src="/lp/raposa-aponta.webp" alt="" width="508" height="491" fetchpriority="high" />
+        </div>
 
-          <div class="score-card" role="figure" aria-label="Exemplo de nota estimada 920, Excelente!">
-            <div class="row1">
-              <div class="value-block">
-                <div class="label">Nota estimada</div>
-                <div class="value">920</div>
-              </div>
-              <span class="pill">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2l2.6 6.4L21 9l-5 4.6L17.4 21 12 17.6 6.6 21 8 13.6 3 9l6.4-.6L12 2z"/>
+        <div class="painel" role="group" aria-label="Exemplo do painel do aluno">
+          <div class="painel__dentro">
+            <div class="painel__topo">
+              <b>Visão geral</b>
+              <span class="selo selo--ex">Exemplo</span>
+            </div>
+            <div class="painel__grade">
+              <div class="cartao">
+                <div class="entre"><b>Última nota</b><span class="selo">+80 pontos</span></div>
+                <p class="numero"><span id="painel-nota">840</span> <small>/ 1000</small></p>
+                <svg class="grafico" viewBox="0 0 560 190" role="img" aria-label="Gráfico de exemplo com a nota subindo ao longo de seis redações">
+                  <line id="g-meta" x1="0" x2="560" y1="60" y2="60" />
+                  <text id="g-meta-t" x="0" y="52">Meta 900</text>
+                  <path id="g-area" />
+                  <path id="g-linha" pathLength="1" />
+                  <g id="g-pontos"></g>
                 </svg>
-                Excelente!
-              </span>
-            </div>
-            <p class="caption">Parabéns! Você está entre os melhores.</p>
-
-            <div class="bars">
-              <div class="bar-row">
-                <div class="meta"><span class="meta-name">Competência I</span></div>
-                <div class="score">180 <em>/ 200</em></div>
-                <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
               </div>
-              <div class="bar-row">
-                <div class="meta"><span class="meta-name">Competência II</span></div>
-                <div class="score">200 <em>/ 200</em></div>
-                <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-              </div>
-              <div class="bar-row">
-                <div class="meta"><span class="meta-name">Competência III</span></div>
-                <div class="score">180 <em>/ 200</em></div>
-                <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
-              </div>
-              <div class="bar-row">
-                <div class="meta"><span class="meta-name">Competência IV</span></div>
-                <div class="score">180 <em>/ 200</em></div>
-                <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
-              </div>
-              <div class="bar-row">
-                <div class="meta"><span class="meta-name">Competência V</span></div>
-                <div class="score">180 <em>/ 200</em></div>
-                <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
-              </div>
-            </div>
-
-            <div class="footer">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8 21h8"/>
-                  <path d="M12 17v4"/>
-                  <path d="M5 4h14v3a7 7 0 01-14 0V4z"/>
-                  <path d="M19 5h2v2a4 4 0 01-4 4"/>
-                  <path d="M5 5H3v2a4 4 0 004 4"/>
-                </svg>
-              </span>
-              <div class="footer-text">
-                <strong>Excelente trabalho!</strong>
-                Continue assim e alcance sua melhor versão.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-stats" aria-label="Prova social numérica">
-        <div class="hero-stat">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="8" r="3.2"/>
-              <path d="M3 20c.6-3.4 3.1-5.4 6-5.4s5.4 2 6 5.4"/>
-              <circle cx="17" cy="9" r="2.6"/>
-              <path d="M14 20c.5-2.6 1.7-4.2 3-4.8"/>
-            </svg>
-          </span>
-          <div class="info"><strong>+50.000</strong><span>estudantes já evoluíram</span></div>
-        </div>
-        <div class="hero-stat">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="3" width="14" height="18" rx="2"/>
-              <path d="M8 8h6M8 12h6M8 16h4"/>
-              <path d="M18 7h2v12a2 2 0 01-2 2"/>
-            </svg>
-          </span>
-          <div class="info"><strong>+200.000</strong><span>redações corrigidas</span></div>
-        </div>
-        <div class="hero-stat">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9L12 2.5z"/>
-            </svg>
-          </span>
-          <div class="info"><strong>4.9/5</strong><span>avaliação dos usuários</span></div>
-        </div>
-        <div class="hero-stat">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="11" width="14" height="9" rx="2"/>
-              <path d="M8 11V8a4 4 0 018 0v3"/>
-              <circle cx="12" cy="15.5" r="1.2"/>
-              <path d="M12 16.7v1.6"/>
-            </svg>
-          </span>
-          <div class="info"><strong>Seus dados</strong><span>sempre protegidos</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-label="Prova social numérica">
-      <div class="container proof-strip">
-        <div class="proof-item">
-          <strong>+1.200</strong>
-          <span>redações corrigidas na plataforma</span>
-        </div>
-        <div class="proof-item">
-          <strong>5 competências</strong>
-          <span>com feedback individual e objetivo</span>
-        </div>
-        <div class="proof-item">
-          <strong>R$ 0,23</strong>
-          <span>por dia no plano anual (30% off)</span>
-        </div>
-        <div class="proof-item">
-          <strong>5 grátis</strong>
-          <span>sem cartão. Cancele quando quiser.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="beneficios" data-animate>
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Por que a Redana</span>
-          <h2>Escrever mais não resolve. Saber o que corrigir, resolve.</h2>
-          <p class="lead" style="margin-inline:auto">
-            A maioria dos estudantes treina redação no escuro — escreve, entrega, recebe uma nota e não sabe o que fazer com ela. A Redana quebra esse ciclo: você vê exatamente onde perdeu pontos, por quê, e o que fazer diferente na próxima.
-          </p>
-        </div>
-
-        <div class="grid-3 value-grid">
-          {
-            values.map((item) => (
-              <article class="card">
-                <div class="value-icon">{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p class="muted">{item.text}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="como-funciona" style="padding-top:0" data-animate>
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Como funciona</span>
-          <h2>Simples o suficiente para virar hábito.</h2>
-          <p class="lead" style="margin-inline:auto">
-            Menos fricção. Mais evolução. Três passos para transformar cada redação em aprendizado real.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          {
-            steps.map((step) => (
-              <article class="card step-card">
-                <div class="step-num">{step.num}</div>
-                <h3>{step.title}</h3>
-                <p class="muted">{step.text}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="depoimentos" style="background: rgba(255,255,255,0.45)" data-animate>
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Depoimentos</span>
-          <h2>Quem treina com clareza sobe de nota com mais confiança.</h2>
-          <p class="lead" style="margin-inline:auto">
-            Histórias reais de quem parou de adivinhar e passou a treinar com direção.
-          </p>
-        </div>
-
-        <TestimonialCarousel />
-      </div>
-    </section>
-
-    <section class="section" id="precos" data-animate>
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Planos</span>
-          <h2>Quanto custa parar de treinar no escuro?</h2>
-          <p class="lead" style="margin-inline:auto">
-            Menos que um café por dia. Escolha seu plano, comece com as 5 correções grátis e só pague se o método fizer sentido para você.
-          </p>
-        </div>
-
-        <p class="pricing-toggle-note">
-          O plano <strong>Anual</strong> custa <strong>R$ 0,23 por dia</strong>. O <strong>Trimestral</strong> dá 15% off. O <strong>Mensal</strong> é flexível, sem fidelidade. E o <strong>Free</strong> tem 5 correções sem cartão.
-        </p>
-
-        <div class="grid-2" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;">
-          {
-            plans.map((plan) => (
-              <article class:list={['card', 'price-card', { featured: plan.featured }]}>
-                {plan.badge && <div class="price-badge">{plan.badge}</div>}
-                <div class="plan-name">{plan.name}</div>
-                <div class="plan-price">
-                  <strong>{plan.price}</strong>
-                  {plan.period && <span>{plan.period}</span>}
-        </div>
-
-        <p class="pricing-guarantee" style="text-align:center;margin-top:1.25rem;color:var(--muted);font-size:0.9rem;">
-          Cancele quando quiser, sem multa. Suas 5 correções grátis não expiram.
-        </p>
-                {plan.daily && <div class="plan-daily">{plan.daily}</div>}
-                {plan.save && <div class="save-pill">{plan.save}</div>}
-                <p class="plan-compare" set:html={plan.compare} />
-                <ul class="plan-features">
-                  {plan.features.map((f) => (
-                    <li>{f}</li>
+              <div class="cartao">
+                <b>Nota por competência</b>
+                <ul class="barras" id="painel-barras">
+                  {competencias.map((c, i) => (
+                    <li class:list={{ fraca: i === 2 }} style={`--v:${exemplo[i] / 200}`}>
+                      <span><i>C{i + 1}</i> {c}</span><b>{exemplo[i]}</b><span class="barra"><span></span></span>
+                    </li>
                   ))}
                 </ul>
-                <a class:list={['btn', plan.featured ? 'btn-primary' : 'btn-secondary']} href="#comecar">
-                  {plan.cta}
-                </a>
-              </article>
-            ))
-          }
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="faq" style="padding-top:0" data-animate>
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">FAQ</span>
-          <h2>Perguntas que todo estudante faz antes de começar</h2>
-        </div>
+    <!-- 2. O filme: uma única folha de redação passa por todas as etapas -->
+    <section class="filme" id="metodo" data-filme aria-labelledby="filme-titulo">
+      <h2 id="filme-titulo" class="so-leitor">Como funciona</h2>
+      <div class="filme__palco">
+        <div class="filme__noite" aria-hidden="true"></div>
+        <ol class="legendas">
+          {cenas.map((c) => (
+            <li class="legenda"><h3>{c.t}</h3><p>{c.p}</p></li>
+          ))}
+        </ol>
 
-        <div class="faq" style="max-width:760px;margin-inline:auto">
-          {
-            faqs.map((item) => (
-              <details>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))
-          }
+        <div class="mesa" aria-hidden="true">
+          <div class="mesa__escala">
+            <div class="folha" data-ator="folha">
+              <div class="folha__mao">
+                <p>A Constituição Federal de 1988 assegura a educação como direito de todos. No Brasil, porém, a falta de conexão ainda limita o aprendizado.</p>
+                <p>O acesso à internet é desigual. Isso prejudica os alunos. Em muitas famílias, um único celular é compartilhado por vários irmãos.</p>
+              </div>
+              <div class="folha__limpa">
+                <small>Desafios da inclusão digital no Brasil</small>
+                <p>A Constituição Federal de 1988 assegura a educação como direito de todos. No Brasil, porém, a falta de conexão ainda limita o aprendizado.</p>
+                <p>O acesso à internet é desigual. <mark>Isso prejudica os alunos.</mark> Em muitas famílias, um único celular é compartilhado por vários irmãos.</p>
+              </div>
+              <div class="folha__luz"></div>
+            </div>
+            <div class="mira" data-ator="mira"><i></i><i></i><i></i><i></i></div>
+
+            <div class="aval" data-ator="avalA"><small>Avaliador A</small><b>800</b><span>sem ver a nota do B</span></div>
+            <div class="aval" data-ator="avalB"><small>Avaliador B</small><b>880</b><span>sem ver a nota do A</span></div>
+
+            <div class="placar cartao" data-ator="placar">
+              <div class="entre"><b>Nota estimada</b><span class="selo selo--ex">Exemplo</span></div>
+              <p class="numero">840 <small>/ 1000</small></p>
+              <p class="faixa">Faixa provável: 740 a 940</p>
+              <ul class="barras">
+                {competencias.map((c, i) => (
+                  <li class:list={{ fraca: i === 2 }} style={`--v:${exemplo[i] / 200}`}>
+                    <span><i>C{i + 1}</i> {c}</span><b>{exemplo[i]}</b><span class="barra"><span></span></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="comentario" data-ator="comentario">
+              <div class="linha"><img src="/lp/raposa-rosto.webp" alt="" width="32" height="35" /><b>C3 · Argumentação</b></div>
+              <p>Você afirma o prejuízo, mas não mostra qual é. Como a falta de acesso afeta os estudos?</p>
+            </div>
+
+            <div class="exercicio cartao" data-ator="exercicio">
+              <div class="entre"><b>Treino de hoje</b><small>15 min</small></div>
+              <p class="exercicio__pede">Mostre uma consequência concreta.</p>
+              <p class="exercicio__antes">Isso prejudica os alunos.</p>
+              <p class="exercicio__campo" data-digita="Sem internet em casa, muitos alunos dependem do horário do laboratório da escola para pesquisar e entregar trabalhos."></p>
+              <p class="exercicio__ok"><span class="selo">Conseguiu</span> Agora dá para ver o efeito na rotina.</p>
+            </div>
+
+            <div class="compara cartao" data-ator="compara">
+              <div class="entre"><b>C3 · Argumentação</b><span class="selo selo--ex">Exemplo</span></div>
+              <div class="compara__par">
+                <div><small>Primeira versão</small><b>120</b><span class="barra"><span style="--v:.6"></span></span></div>
+                <div class="depois"><small>Reescrita</small><b>160</b><span class="barra"><span style="--v:.8"></span></span></div>
+              </div>
+              <p>“Sem internet em casa, muitos alunos dependem do horário do laboratório da escola <mark>para pesquisar e entregar trabalhos.</mark>”</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="final-cta">
-          <div>
-            <h2>Não deixe seus pontos no ENEM escaparem por falta de treino com direção.</h2>
-            <p>
-              Cada redação que você escreve sem saber o que melhorar é uma oportunidade perdida. Comece agora com as 5 correções grátis, veja sua primeira nota em minutos e decida se o plano faz sentido. Sem pressão, sem cartão.
-            </p>
-          </div>
-          <div style="display:grid;gap:0.75rem">
-            <a class="btn btn-primary" href="#precos">Quero minhas 5 correções grátis</a>
-            <a class="btn btn-secondary" href="#precos">Ver planos e descontos</a>
-          </div>
+    <!-- 3. O visitante experimenta um exercício de verdade -->
+    <section class="secao prova" id="treino">
+      <div class="miolo prova__grade">
+        <div data-sc-in>
+          <h2>Experimente um treino <em>agora.</em></h2>
+          <p class="lead">Cada competência vira habilidades pequenas, que dá para praticar em minutos. Esta é a C4, coesão.</p>
         </div>
+        <div class="conectivo" data-sc-in>
+          <p class="conectivo__frase">O acesso cresceu. <span id="lacuna">______</span>, a qualidade caiu.</p>
+          <div class="conectivo__opcoes" role="group" aria-label="Escolha o conectivo">
+            <button type="button" data-certo="nao" data-r="“Portanto” indica conclusão. A queda da qualidade não é consequência do acesso crescer: ela contraria a expectativa.">Portanto</button>
+            <button type="button" data-certo="sim" data-r="A segunda frase contraria o que se esperava da primeira. “No entanto” mostra essa oposição.">No entanto</button>
+            <button type="button" data-certo="nao" data-r="“Além disso” soma ideias que vão na mesma direção. Aqui elas vão em direções opostas.">Além disso</button>
+          </div>
+          <p class="conectivo__retorno" id="retorno" role="status">Qual palavra liga as duas ideias com o sentido certo?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Trilho lateral: o que mais vem junto -->
+    <section class="trilho" data-trilho data-sc-span="2.6" aria-labelledby="trilho-titulo">
+      <div class="trilho__palco" data-sc-stage>
+        <h2 id="trilho-titulo" class="miolo">Feita para a prova <em>como ela é.</em></h2>
+        <ul class="trilho__fita" data-fita tabindex="0" aria-label="Recursos">
+          {recursos.map((r) => (
+            <li class={`recurso recurso--${r.id}`}>
+              <div class="recurso__cena" aria-hidden="true">
+                {r.id === 'zero' && <div class="mini mini--zero"><b>Atenção</b><span>6 linhas escritas. No ENEM, até 7 linhas recebe zero.</span></div>}
+                {r.id === 'evolucao' && <svg viewBox="0 0 260 120"><polyline points="20,95 130,70 240,30" /><circle cx="20" cy="95" r="7" /><circle cx="130" cy="70" r="7" /><circle cx="240" cy="30" r="7" /></svg>}
+                {r.id === 'temas' && <div class="mini mini--temas"><span>Desafios da inclusão digital no Brasil</span><span>Digite o seu tema</span></div>}
+                {r.id === 'contestar' && <div class="mini mini--contestar"><span>Este comentário faz sentido?</span><b>Não concordo</b></div>}
+                {r.id === 'linhas' && <div class="mini mini--linhas"><i></i><i></i><i></i><i></i><b>24 de 30 linhas</b></div>}
+              </div>
+              <h3>{r.t}</h3>
+              <p>{r.p}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Silêncio antes da oferta -->
+    <section class="limites" data-sc-act="flow">
+      <div class="miolo limites__grade">
+        <h2>A Redana não escreve <em>por você.</em></h2>
+        <ul data-sc-in data-sc-stagger="90">
+          <li><b>Ela pergunta.</b> Mostra o problema e dá exemplo com outro tema. O texto continua sendo seu.</li>
+          <li><b>Ela não promete nota.</b> Mostra uma estimativa com faixa e explica como chegou ali.</li>
+          <li><b>Ela não pressiona.</b> Sem ranking público, sem culpa por um dia parado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Planos -->
+    <section class="secao" id="planos">
+      <div class="miolo">
+        <div class="cabeca" data-sc-in>
+          <h2>Quanto você quer <em>treinar?</em></h2>
+          <p class="lead">Comece no grátis. Se fizer sentido, treine até a prova com um pagamento só.</p>
+        </div>
+        <div class="planos">
+          {planos.map((p) => (
+            <article class:list={['plano', { 'plano--destaque': p.destaque }]}>
+              <div class="entre"><h3>{p.nome}</h3>{p.destaque && <span class="selo">Recomendado</span>}</div>
+              <p class="plano__preco">{p.preco} {p.unidade && <small>{p.unidade}</small>}</p>
+              <p class="plano__cobranca">{p.cobranca}</p>
+              <ul>
+                {p.itens.map((i) => (
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>{i}</li>
+                ))}
+              </ul>
+              <a data-interesse={p.nome} class:list={['btn', 'btn--g', { 'btn--claro': !p.destaque }]} href={linkPara(`Quero o plano ${p.nome}`, '/planos')}>{p.botao}</a>
+            </article>
+          ))}
+        </div>
+        <ul class="garantias">
+          <li>Reembolso total em até 7 dias</li>
+          <li>Se o ENEM for adiado, o passe é estendido</li>
+          <li>O responsável pode pagar por um link, sem criar conta</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Dúvidas -->
+    <section class="secao" id="faq">
+      <div class="miolo faq">
+        <h2>Dúvidas <em>frequentes</em></h2>
+        <div>
+          {faqs.map((f, i) => (
+            <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+          ))}
+          <p class="faq__mais">Outra pergunta? <a href={`mailto:${email}`}>{email}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Fechamento -->
+    <section class="fim miolo" data-sc-act="flow">
+      <div class="fim__cartao">
+        <div class="fim__texto">
+          <h2>Vamos revisar sua redação?</h2>
+          <a class="btn btn--g" href={linkPara('Quero ser avisado da abertura')}>{cta.principal}</a>
+          <small>{cta.apoio}</small>
+        </div>
+        <img src="/lp/raposa-mesa.webp" alt="Raposa da Redana sentada à mesa, com lápis, caderno e notebook" width="1000" height="721" loading="lazy" data-sc-parallax="-0.05" />
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="logo">
-        <span class="logo-mark" aria-hidden="true"><img src="/brand/icone-light.png" alt="" width="38" height="38" /></span>
-        <span>Redana</span>
-      </div>
-      <p>© {new Date().getFullYear()} Redana · Correção de redação ENEM com clareza e método.</p>
-      <nav aria-label="Rodapé" style="display:flex;gap:1rem">
-        <a href="#precos">Preços</a>
-        <a href="#faq">FAQ</a>
-        <a href="#comecar">Começar</a>
-      </nav>
-    </div>
+  <footer class="rodape miolo">
+    <img src="/brand/logo-principal-light.png" alt="Redana" width="129" height="40" loading="lazy" />
+    <nav aria-label="Rodapé">
+      <a href="#metodo">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+      <a href={`mailto:${email}?subject=Redana%20para%20escolas`}>Para escolas</a>
+      <a href="/privacidade">Privacidade</a>
+      <a href="/termos">Termos de uso</a>
+    </nav>
+    <address class="rodape__contato">
+      <a href={`mailto:${email}`}>{email}</a>
+      <a href={whatsapp.link} target="_blank" rel="noopener">WhatsApp {whatsapp.numero}</a>
+    </address>
+    <small>© {new Date().getFullYear()} Redana · CNPJ {cnpj}. Sem vínculo com o Inep ou o MEC.</small>
   </footer>
+
+  <Avisar />
+
+  <script>
+    import '../scripts/lp.js';
+  </script>
 </BaseLayout>
-
-<style>
-  @media (max-width: 1100px) {
-    #precos .grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-  }
-
-  @media (max-width: 700px) {
-    #precos .grid-2 {
-      grid-template-columns: 1fr !important;
-    }
-  }
-
-  /* Reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    [data-animate] {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
-</style>
-
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
-    const animated = document.querySelectorAll('[data-animate]');
-    if (!animated.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    animated.forEach((el) => observer.observe(el));
-  });
-</script>

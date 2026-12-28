@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '@fontsource-variable/dm-sans/opsz.css';
+import '../styles/lp.css';
+import { cnpj, email, whatsapp } from '../config';
+
+const { titulo, rota } = Astro.props;
+---
+
+<BaseLayout title={`${titulo} · Redana`} description={`${titulo} da Redana.`} canonical={`https://redana.vercel.app/${rota}`}>
+  <main class="legal miolo">
+    <a href="/" aria-label="Redana, início"><img src="/brand/logo-principal-light.png" alt="Redana" width="129" height="40" /></a>
+    <h1>{titulo}</h1>
+    <p>Atualizado em 28 de dezembro de 2026.</p>
+    <slot />
+    <h2>Contato</h2>
+    <p>Redana · CNPJ {cnpj}<br />E-mail: <a href={`mailto:${email}`}>{email}</a><br />WhatsApp: <a href={whatsapp.link}>{whatsapp.numero}</a></p>
+    <p><a href="/">Voltar ao início</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos de uso</a></p>
+  </main>
+</BaseLayout>

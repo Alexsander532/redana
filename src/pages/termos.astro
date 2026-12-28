@@ -1,0 +1,22 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { planos } from '../config';
+---
+
+<Legal titulo="Termos de Uso" rota="termos">
+  <h2>O serviço</h2>
+  <p>A Redana é uma plataforma de correção e treino de redação para o ENEM, com avaliação feita por inteligência artificial. Ela está em pré-lançamento: este site apresenta o serviço e recebe pedidos de aviso. Nenhum pagamento é cobrado aqui no momento.</p>
+  <h2>Nota estimada</h2>
+  <p>A nota e os comentários são estimativas para estudo. Não são a avaliação oficial do exame, e não há garantia de resultado. A Redana não tem vínculo com o Inep ou o MEC.</p>
+  <h2>Planos previstos</h2>
+  <ul>
+    {planos.map((p) => <li><b>{p.nome}:</b> {p.preco} {p.unidade}. {p.cobranca}</li>)}
+  </ul>
+  <p>O serviço é digital e o acesso é liberado na conta do usuário. Condições e preços valem conforme informados no momento da contratação.</p>
+  <h2>Cancelamento e reembolso</h2>
+  <p>Você tem 7 dias após a compra para pedir o reembolso total. O plano Mensal pode ser cancelado pelo site, com uso até o fim do período pago. Se o ENEM for adiado, o Passe ENEM é estendido.</p>
+  <h2>Uso adequado</h2>
+  <p>Envie apenas textos que você tem o direito de usar. Não tente burlar limites, atacar o serviço ou usá-lo para fins ilegais. Menores de 18 anos devem usar com a autorização de um responsável.</p>
+  <h2>Lei aplicável</h2>
+  <p>Estes termos seguem as leis brasileiras, incluindo o Código de Defesa do Consumidor.</p>
+</Legal>

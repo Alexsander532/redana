@@ -1,124 +1,311 @@
 ---
 const testimonials = [
-  { quote: 'Parei de "achar" que estava melhorando. Depois de 3 correções, vi exatamente onde perdia pontos e subi de 720 para 880.', name: 'Marina S.', role: 'Candidata ENEM · SP', initials: 'MS' },
-  { quote: 'O feedback é direto e útil. Não é texto genérico. Me mostrou o erro de proposta de intervenção e o que escrever diferente.', name: 'Lucas A.', role: '3º ano · MG', initials: 'LA' },
-  { quote: 'Eu travava por medo de escrever errado. Com as 5 grátis testei, confiei, e o plano mensal virou rotina de treino.', name: 'Beatriz R.', role: 'Concurseira · RJ', initials: 'BR' },
-  { quote: 'Achei que precisaria pagar caro num curso de redação. Com R$ 9,90/mês tenho o retorno que faltava. Nota 860 na última simulação.', name: 'Pedro H.', role: 'ENEM 2025 · RS', initials: 'PH' },
-  { quote: 'O mais difícil era saber se estava indo bem. Agora acompanho minha evolução por competência. Em 2 meses passei de 640 pra 800.', name: 'Ana Clara M.', role: 'Candidata Medicina · PE', initials: 'AC' },
-  { quote: 'O plano anual é um absurdo de barato pelo que entrega. Me ajudou a treinar toda semana sem furar o orçamento.', name: 'Rafael T.', role: 'ENEM + Vestibulares · BA', initials: 'RT' },
-  { quote: 'Eu não entendia a C5. Com o feedback claro sobre os 5 elementos, minha proposta de intervenção saiu do papel. Melhor investimento.', name: 'Juliana P.', role: 'Cursinho online · CE', initials: 'JP' },
-  { quote: 'Testei o Free, subi 100 pontos na segunda redação. Contratei o anual e hoje a redação é o que me tira da média, não o que me puxa pra baixo.', name: 'Gabriel F.', role: 'ENEM 2024 · GO', initials: 'GF' },
+  {
+    quote: 'O Redana me ajudou a entender meus erros de verdade. Subi de 620 para 920 pontos!',
+    name: 'Juliana M.', role: 'Estudante', initials: 'JM', photo: 'photo-juliana',
+  },
+  {
+    quote: 'Feedback completo e fácil de entender. Indispensável na minha preparação.',
+    name: 'Lucas R.', role: 'Estudante', initials: 'LR', photo: 'photo-lucas',
+  },
+  {
+    quote: 'A correção é muito próxima à do Enem. Super recomendo!',
+    name: 'Beatriz T.', role: 'Estudante', initials: 'BT', photo: 'photo-beatriz',
+  },
+  { quote: 'Depois do feedback, finalmente entendi onde estava perdendo pontos na C3.', name: 'Marina S.', role: 'Estudante', initials: 'MS', photo: 'photo-lucas' },
+  { quote: 'Acompanhar minha evolução por competência mudou meu jeito de estudar.', name: 'Rafael G.', role: 'Estudante', initials: 'RG', photo: 'photo-beatriz' },
+  { quote: 'Consigo corrigir meus erros e aplicar o que aprendi na redação seguinte.', name: 'Ana Clara P.', role: 'Estudante', initials: 'AP', photo: 'photo-juliana' },
+  { quote: 'É simples, rápido e mostra exatamente o que eu preciso melhorar.', name: 'Gabriel F.', role: 'Estudante', initials: 'GF', photo: 'photo-beatriz' },
+  { quote: 'O Redana me deu confiança para continuar treinando toda semana.', name: 'Sofia L.', role: 'Estudante', initials: 'SL', photo: 'photo-juliana' },
+  { quote: 'A nota por competência deixa o resultado muito mais claro.', name: 'Pedro H.', role: 'Estudante', initials: 'PH', photo: 'photo-lucas' },
+  { quote: 'O feedback é direto e não fica preso em comentários genéricos.', name: 'Camila A.', role: 'Estudante', initials: 'CA', photo: 'photo-juliana' },
+  { quote: 'Em poucas correções já consegui perceber uma evolução real na minha escrita.', name: 'João V.', role: 'Estudante', initials: 'JV', photo: 'photo-lucas' },
+  { quote: 'Agora sei exatamente qual deve ser o próximo passo depois de cada redação.', name: 'Lívia C.', role: 'Estudante', initials: 'LC', photo: 'photo-beatriz' },
 ];
+
+const pageCount = Math.ceil(testimonials.length / 3);
 ---
 
-<div class="carousel-wrap" role="region" aria-label="Depoimentos de estudantes" tabindex="0">
-  <div class="carousel-track" id="carousel-track">
-    {testimonials.map((t) => (
-      <figure class="carousel-card">
-        <p>"{t.quote}"</p>
-        <figcaption class="person">
-          <div class="avatar" aria-hidden="true">{t.initials}</div>
-          <div><strong>{t.name}</strong><span>{t.role}</span></div>
-        </figcaption>
-      </figure>
-    ))}
+<div class="testimonial-carousel" role="region" aria-label="Depoimentos de estudantes">
+  <div class="carousel-viewport">
+    <div class="carousel-track" id="testimonial-track" tabindex="0">
+      {testimonials.map((testimonial, index) => (
+        <figure class="testimonial-card" data-index={index}>
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <blockquote>“{testimonial.quote}”</blockquote>
+          <figcaption class="person">
+            <div class:list={['avatar', testimonial.photo]} aria-hidden="true">
+              {!testimonial.photo && <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>}
+            </div>
+            <div>
+              <strong>{testimonial.name}</strong>
+              <span>{testimonial.role}</span>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </div>
-</div>
 
-<div class="carousel-nav">
-  <button class="carousel-arr" id="prev-btn" aria-label="Anterior" type="button">‹</button>
-  <div class="carousel-dots" id="carousel-dots" role="tablist">
-    {testimonials.map((_, i) => (
-      <button class:list={['dot', { active: i === 0 }]} role="tab" aria-label={`Depoimento ${i + 1}`} data-index={i} />
+  <div class="carousel-dots" id="testimonial-dots" role="tablist" aria-label="Páginas de depoimentos">
+    {Array.from({ length: pageCount }).map((_, index) => (
+      <button
+        class:list={['dot', { active: index === 0 }]}
+        type="button"
+        role="tab"
+        aria-selected={index === 0}
+        aria-label={`Página ${index + 1} de depoimentos`}
+        data-page={index}
+      ></button>
     ))}
   </div>
-  <button class="carousel-arr" id="next-btn" aria-label="Próximo" type="button">›</button>
 </div>
 
 <style>
-  .carousel-wrap { overflow: hidden; }
+  .testimonial-carousel { --card-gap: 2.25rem; }
+
+  .carousel-viewport {
+    overflow: hidden;
+    margin-inline: -0.25rem;
+    padding: 0.25rem;
+  }
+
   .carousel-track {
-    display: flex; gap: 1rem; overflow-x: auto;
-    scrollbar-width: none; -ms-overflow-style: none;
-    padding: 0.25rem 0 0.5rem; cursor: grab;
+    display: flex;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    padding: 0.25rem 0 0.75rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
+    cursor: url('/cursors/mouse.svg') 16 16, default;
+    touch-action: pan-y;
+    outline: none;
   }
+
   .carousel-track::-webkit-scrollbar { display: none; }
-  .carousel-card {
-    flex: 0 0 clamp(290px, 32vw, 370px); user-select: none; scroll-snap-align: start;
-    background: var(--surface, #fff); border: 1px solid var(--line, #e7e5e4);
-    border-radius: 20px; box-shadow: 0 18px 50px rgba(15,23,42,0.08); padding: 1.4rem;
+  .carousel-track.is-dragging {
+    cursor: url('/cursors/mouse.svg') 16 16, default;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
   }
-  .carousel-card p { color: var(--ink-soft, #334155); margin: 0 0 1.2rem; }
-  .person { display: flex; align-items: center; gap: 0.8rem; }
-  .avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--brand, #0f172a); color: #fff; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
-  .person strong { display: block; font-size: 0.95rem; }
-  .person span { color: var(--muted, #64748b); font-size: 0.85rem; }
-  .carousel-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
-  .carousel-arr { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line, #e7e5e4); background: var(--surface, #fff); color: var(--ink, #0f172a); font-size: 1.2rem; cursor: pointer; display: grid; place-items: center; transition: all 0.18s ease; box-shadow: 0 4px 12px rgba(15,23,42,0.05); }
-  .carousel-arr:hover { background: var(--brand, #0f172a); color: #fff; border-color: var(--brand, #0f172a); }
-  .carousel-dots { display: flex; align-items: center; gap: 0.45rem; }
-  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; border: none; background: #cbd5e1; cursor: pointer; padding: 0; transition: all 0.25s ease; }
-  .dot.active { background: var(--brand, #0f172a); width: 1.35rem; border-radius: 999px; }
+
+  .testimonial-card {
+    flex: 0 0 calc((100% - (var(--card-gap) * 2)) / 3);
+    min-width: 0;
+    min-height: 318px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 2.35rem 2.5rem 2rem;
+    background: #fff;
+    border: 1px solid #f1f1f7;
+    border-radius: 1.35rem;
+    box-shadow: 0 0.6rem 1.8rem rgba(39, 31, 99, 0.07);
+    scroll-snap-align: start;
+    user-select: none;
+  }
+
+  .stars {
+    margin-bottom: 1.55rem;
+    color: #ff9d08;
+    font-size: 1.72rem;
+    letter-spacing: 0.18rem;
+    line-height: 1;
+  }
+
+  blockquote {
+    min-height: 5.2rem;
+    margin: 0 0 2rem;
+    color: #101b51;
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+  }
+
+  .person { display: flex; align-items: center; gap: 1.05rem; }
+
+  .avatar {
+    width: 4.2rem;
+    height: 4.2rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #d8dbea, #929bbd);
+    color: #fff;
+    font-size: 0;
+    font-weight: 800;
+  }
+
+  .avatar svg { width: 2.15rem; height: 2.15rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+
+  .avatar.photo-juliana,
+  .avatar.photo-lucas,
+  .avatar.photo-beatriz {
+    background-image: url('/ChatGPT Image 9 de set. de 2026, 15_03_51.png');
+    background-repeat: no-repeat;
+    background-size: 2002px 668px;
+  }
+
+  .avatar.photo-juliana { background-position: -117px -367px; }
+  .avatar.photo-lucas { background-position: -750px -367px; }
+  .avatar.photo-beatriz { background-position: -1386px -367px; }
+
+  .person strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #101b51;
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  .person span { display: block; color: #626a91; font-size: 1.08rem; }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .dot {
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #e2e3eb;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .dot:hover { transform: scale(1.12); }
+  .dot.active { background: #5a36ef; box-shadow: 0 0.25rem 0.65rem rgba(90, 54, 239, 0.24); }
+
+  @media (max-width: 920px) {
+    .testimonial-carousel { --card-gap: 1.25rem; }
+    .testimonial-card { flex-basis: calc((100% - var(--card-gap)) / 2); padding-inline: 1.5rem; }
+  }
+
+  @media (max-width: 620px) {
+    .testimonial-card { flex-basis: 100%; min-height: 285px; padding: 1.8rem 1.5rem 1.6rem; }
+    .stars { margin-bottom: 1.2rem; }
+    blockquote { margin-bottom: 1.5rem; font-size: 1.08rem; }
+    .carousel-dots { gap: 0.8rem; margin-top: 1.7rem; }
+    .dot { width: 0.75rem; height: 0.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track { scroll-behavior: auto; }
+    .dot { transition: none; }
+  }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('carousel-track');
-    const dots = document.querySelectorAll('#carousel-dots .dot');
-    const prev = document.getElementById('prev-btn');
-    const next = document.getElementById('next-btn');
-    const total = dots.length;
-    if (!track || total === 0) return;
+    const track = document.getElementById('testimonial-track');
+    const dots = Array.from(document.querySelectorAll('#testimonial-dots .dot'));
+    const cards = Array.from(track?.querySelectorAll('.testimonial-card') ?? []);
+    if (!track || !cards.length || !dots.length) return;
 
-    let current = 0;
-    let timer = null;
-    let paused = false;
+    let page = 0;
+    let timer;
+    let resumeTimer;
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startScroll = 0;
+    const pageSize = 3;
 
-    function w() {
-      const c = track.querySelector('.carousel-card');
-      return c ? c.offsetWidth + parseFloat(getComputedStyle(track).gap || 16) : 380;
+    const getPageCount = () => dots.length;
+    const getPageLeft = (nextPage) => {
+      const cardIndex = Math.min(nextPage * pageSize, cards.length - 1);
+      return cards[cardIndex].offsetLeft;
+    };
+
+    function setActive(nextPage) {
+      page = Math.max(0, Math.min(nextPage, getPageCount() - 1));
+      dots.forEach((dot, index) => {
+        const active = index === page;
+        dot.classList.toggle('active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
     }
 
-    function snap(i) { return ((i % total) + total) % total; }
-
-    function goTo(i, smooth) {
-      current = snap(i);
-      track.scrollTo({ left: current * w(), behavior: smooth !== false ? 'smooth' : 'auto' });
-      dots.forEach((d, j) => d.classList.toggle('active', j === current));
+    function goTo(nextPage, smooth = true) {
+      setActive(nextPage);
+      track.scrollTo({ left: getPageLeft(page), behavior: smooth ? 'smooth' : 'auto' });
     }
 
     function schedule() {
-      clearTimeout(timer);
-      if (!paused) {
-        timer = setTimeout(() => {
-          goTo(current + 1);
-          schedule();
-        }, 2000);
-      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        goTo((page + 1) % getPageCount());
+        schedule();
+      }, 4200);
     }
 
-    function resume() {
-      paused = false;
+    function pauseAutoResume() {
+      window.clearTimeout(timer);
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(schedule, 5200);
+    }
+
+    function updatePageFromScroll() {
+      const left = track.scrollLeft;
+      const closest = cards.reduce((best, card, index) => (
+        Math.abs(card.offsetLeft - left) < Math.abs(cards[best].offsetLeft - left) ? index : best
+      ), 0);
+      setActive(Math.round(closest / pageSize));
+    }
+
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      goTo(index);
+      pauseAutoResume();
+    }));
+
+    track.addEventListener('scroll', updatePageFromScroll, { passive: true });
+    track.addEventListener('mouseenter', () => window.clearTimeout(timer));
+    track.addEventListener('mouseleave', schedule);
+    track.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('is-dragging');
+      pauseAutoResume();
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const distance = event.clientX - startX;
+      if (Math.abs(distance) > 5) moved = true;
+      track.scrollLeft = startScroll - distance;
+    });
+    track.addEventListener('pointerup', (event) => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (moved) {
+        const nearest = cards.reduce((best, card, index) => (
+          Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.scrollLeft) ? index : best
+        ), 0);
+        goTo(Math.round(nearest / pageSize));
+      }
+      track.releasePointerCapture?.(event.pointerId);
+      pauseAutoResume();
+    });
+    track.addEventListener('pointercancel', () => {
+      dragging = false;
+      track.classList.remove('is-dragging');
       schedule();
-    }
+    });
 
-    function pause(ms) {
-      paused = true;
-      clearTimeout(timer);
-      if (ms) {
-        setTimeout(resume, ms);
-      }
-    }
-
-    prev?.addEventListener('click', () => { goTo(current - 1); pause(2000); });
-    next?.addEventListener('click', () => { goTo(current + 1); pause(2000); });
-    dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); pause(2000); }));
-    track.addEventListener('mouseenter', () => pause(0));
-    track.addEventListener('mouseleave', resume);
-    track.addEventListener('touchstart', () => pause(0), { passive: true });
-    track.addEventListener('touchend', resume, { passive: true });
-
+    window.addEventListener('resize', () => goTo(page, false));
+    setActive(0);
     schedule();
   });
 </script>

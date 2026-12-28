@@ -1,4 +1,6 @@
 ---
+import { faqs, planos } from '../config';
+
 interface Props {
   title: string;
   description: string;
@@ -9,8 +11,8 @@ interface Props {
 const {
   title,
   description,
-  canonical = 'https://redana.com.br/',
-  ogImage = 'https://redana.com.br/og-image.png',
+  canonical = 'https://redana.vercel.app/',
+  ogImage = 'https://redana.vercel.app/og-image.png',
 } = Astro.props;
 
 const jsonLd = {
@@ -18,10 +20,10 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://redana.com.br/#organization',
+      '@id': 'https://redana.vercel.app/#organization',
       name: 'Redana',
-      url: 'https://redana.com.br/',
-      logo: 'https://redana.com.br/favicon.png',
+      url: 'https://redana.vercel.app/',
+      logo: 'https://redana.vercel.app/favicon.png',
       description:
         'Plataforma de correção de redação do ENEM com feedback claro, critérios oficiais e evolução nota a nota.',
       areaServed: 'BR',
@@ -29,17 +31,12 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://redana.com.br/#website',
-      url: 'https://redana.com.br/',
+      '@id': 'https://redana.vercel.app/#website',
+      url: 'https://redana.vercel.app/',
       name: 'Redana',
       description,
       inLanguage: 'pt-BR',
-      publisher: { '@id': 'https://redana.com.br/#organization' },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: 'https://redana.com.br/?q={search_term_string}',
-        'query-input': 'required name=search_term_string',
-      },
+      publisher: { '@id': 'https://redana.vercel.app/#organization' },
     },
     {
       '@type': 'WebPage',
@@ -47,8 +44,8 @@ const jsonLd = {
       url: canonical,
       name: title,
       description,
-      isPartOf: { '@id': 'https://redana.com.br/#website' },
-      about: { '@id': 'https://redana.com.br/#organization' },
+      isPartOf: { '@id': 'https://redana.vercel.app/#website' },
+      about: { '@id': 'https://redana.vercel.app/#organization' },
       inLanguage: 'pt-BR',
     },
     {
@@ -56,44 +53,23 @@ const jsonLd = {
       name: 'Redana',
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Web',
-      offers: {
-        '@type': 'AggregateOffer',
-        lowPrice: '0',
-        highPrice: '9.90',
+      offers: planos.map((p) => ({
+        '@type': 'Offer',
+        name: p.nome,
+        price: p.preco.replace('R$ ', '').replace(',', '.'),
         priceCurrency: 'BRL',
-        offerCount: 4,
-      },
+        description: p.cobranca,
+      })),
       description:
-        'Correção de redação do ENEM com feedback por competência, nota estimada e plano de melhoria.',
+        'Correção de redação do ENEM com feedback por competência, nota estimada e plano de treino.',
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'A correção segue os critérios oficiais do ENEM?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sim. O feedback é organizado pelas 5 competências oficiais da redação do ENEM, com nota estimada e pontos de melhoria em cada uma.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Quantas redações posso corrigir no plano gratuito?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No plano Free você tem 5 correções gratuitas para testar a plataforma sem cartão de crédito.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Qual plano vale mais a pena?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'O plano Anual oferece o maior desconto e o menor custo por mês. O Trimestral é ideal se você quer compromisso médio com economia. O Mensal é flexível para começar agora.',
-          },
-        },
-      ],
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     },
   ],
 };
@@ -113,14 +89,13 @@ const jsonLd = {
     <meta name="author" content="Redana" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#f6f6fb" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="pt-BR" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
     <link rel="icon" type="image/png" sizes="156x166" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://redana.com.br" />
+    <script is:inline>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov');</script>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -140,7 +115,7 @@ const jsonLd = {
     <meta name="language" content="Portuguese" />
     <meta name="revisit-after" content="7 days" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {canonical === 'https://redana.vercel.app/' && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <slot />

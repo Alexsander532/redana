@@ -1,17 +1,15 @@
 # Redana
-> Correção de redação do ENEM com feedback por competência, nota estimada e plano de evolução.
+> Correção e treino de redação do ENEM: nota estimada por competência e exercícios sobre o erro que mais custa pontos.
 
 ## Sobre
-A Redana é uma plataforma brasileira de correção de redações do ENEM. Você envia seu texto, recebe nota estimada por competência (C1 a C5) e um plano de melhoria para subir pontos na próxima redação.
+A Redana é uma plataforma brasileira de correção de redação para o ENEM, em pré-lançamento. O aluno envia o texto (foto, digitado, PDF ou DOCX), recebe uma nota estimada com faixa nas cinco competências e treina a habilidade que mais segurou o resultado. A correção é feita por inteligência artificial. A nota não é oficial.
 
-## Informações principais
-- **Preço:** A partir de R$ 9,90/mês. Plano Free com 5 correções grátis, sem cartão.
-- **Método:** Critérios oficiais do ENEM. Feedback organizado pelas 5 competências.
-- **Planos:** Free (5 correções), Mensal (R$ 9,90/mês), Trimestral (R$ 8,40/mês com 15% off), Anual (R$ 6,90/mês com 30% off).
-- **Público:** Estudantes do ENEM, vestibulandos, concurseiros e qualquer pessoa que quer treinar redação com método.
-- **Diferencial:** Diagnóstico claro em vez de correção genérica. Cada feedback indica o próximo passo de melhoria.
+## Planos
+- **Grátis:** R$ 0. 5 correções por mês e 1 exercício de treino por semana. Sem cartão.
+- **Mensal:** R$ 9,90 por mês. Até 30 correções por mês e plano de treino completo.
+- **Passe ENEM 2027:** R$ 79,90 uma vez. Mesmo conteúdo do Mensal, válido até 30 dias depois da prova. Não renova.
 
 ## Links
-- Site: https://redana.com.br
-- Preços: https://redana.com.br/#precos
-- FAQ: https://redana.com.br/#faq
+- Site: https://redana.vercel.app
+- Planos: https://redana.vercel.app/#planos
+- Dúvidas: https://redana.vercel.app/#faq

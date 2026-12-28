@@ -1,0 +1,52 @@
+<dialog class="avisar" id="avisar" aria-labelledby="avisar-titulo">
+  <form class="avisar__form" novalidate>
+    <button type="button" class="avisar__fechar" data-fechar aria-label="Fechar">×</button>
+    <h2 id="avisar-titulo">Avisamos quando abrir.</h2>
+    <p>Deixe seu e-mail. Ele será usado só para falar com você sobre a Redana.</p>
+    <label for="avisar-email">Seu e-mail</label>
+    <input id="avisar-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+    <input class="avisar__isca" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <p class="avisar__retorno" role="status"></p>
+    <button type="submit" class="btn btn--g">Quero ser avisado</button>
+    <small>Menor de 18 anos? Peça a um responsável. Ao enviar, você concorda com a <a href="/privacidade">Política de Privacidade</a>.</small>
+  </form>
+</dialog>
+
+<script>
+  const caixa = document.querySelector<HTMLDialogElement>('#avisar')!;
+  const form = caixa.querySelector('form')!;
+  const retorno = caixa.querySelector('.avisar__retorno')!;
+  const enviar = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+  let interesse = '';
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#avisar"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    interesse = a.dataset.interesse ?? '';
+    retorno.textContent = '';
+    caixa.showModal();
+  }));
+  caixa.addEventListener('click', (e) => {
+    if (e.target === caixa || (e.target as Element).closest('[data-fechar]')) caixa.close();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const campos = new FormData(form);
+    if (!form.checkValidity()) { retorno.textContent = 'Confira o e-mail digitado.'; return; }
+    enviar.disabled = true;
+    retorno.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/avisar', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: campos.get('email'), site: campos.get('site'), interesse }),
+      });
+      if (!r.ok) throw new Error();
+      form.reset();
+      retorno.textContent = 'Pronto! Vamos avisar você por e-mail.';
+    } catch {
+      retorno.textContent = 'Não foi possível enviar. Tente de novo em instantes.';
+    }
+    enviar.disabled = false;
+  });
+</script>

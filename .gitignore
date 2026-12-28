@@ -8,3 +8,10 @@ dist/
 
 .vercel
 .pi/
+
+.vercel
+.env*
+emails.csv
+
+.agents/
+skills-lock.json

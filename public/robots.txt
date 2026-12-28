@@ -12,4 +12,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://redana.com.br/sitemap.xml
+Sitemap: https://redana.vercel.app/sitemap.xml
